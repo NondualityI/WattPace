@@ -94,7 +94,6 @@
             <iq:product id="marqexpedition"/>
         </iq:products>
         <iq:permissions>
-            <!-- Single, cleanly formatted required permission entry -->
             <iq:uses-permission id="FitContributor"/>
         </iq:permissions>
         <iq:languages>
