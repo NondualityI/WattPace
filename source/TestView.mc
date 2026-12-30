@@ -185,7 +185,7 @@ class TestView extends WatchUi.DataField {
             }
         }
 
-        var pacingStateForFit = uiState; // snapshot pacing state BEFORE any fuel-alert display override below
+        var pacingStateForFit = uiState; // snapshot pacing state BEFORE any fuel-alert display override
 
         if (!isAlertActive && totalSec >= nextAlertSec) {
             isAlertActive = true;
@@ -245,12 +245,12 @@ class TestView extends WatchUi.DataField {
         var screenH = deviceSettings.screenHeight;
         var isRoundScreen = (deviceSettings.screenShape != System.SCREEN_SHAPE_RECTANGLE);
 
-        // Establish the rigid, unchanging center point and physical radius of the watch glass circumference
+        // Establish the radius of the watch glass circumference
         var centerX = screenW / 2.0;
         var centerY = screenH / 2.0;
         var radius  = screenW / 2.0;
 
-        // 1. SETUP BACKGROUND & COLORS (UNTOUCHED)
+        // 1. Setup background and colors
         var requiresBurnInProtection = (deviceSettings has :requiresBurnInProtection) && deviceSettings.requiresBurnInProtection;
         var currentBgColor = uiBackgroundColor;
         var currentTextColor = uiTextColor;
@@ -264,7 +264,7 @@ class TestView extends WatchUi.DataField {
         dc.fillRectangle(0, 0, width, height);
         dc.setColor(currentTextColor, Graphics.COLOR_TRANSPARENT);
 
-        // 2. DEFINE SYSTEM STATES & TEXT PAYLOADS
+        // 2. Define system states and texts
         var longText = "";
         var shortText = "";
 
@@ -284,7 +284,7 @@ class TestView extends WatchUi.DataField {
             longText = livePowerValue + "W (PACE OK)";   shortText = livePowerValue + "W";
         }
 
-        // 3. IDENTIFY FIELD PLACEMENT PROFILE
+        // 3. Field placement profile
         var fieldGlobalX = 0;
         var fieldGlobalY = 0;
         var obscurity = getObscurityFlags();
@@ -305,10 +305,10 @@ class TestView extends WatchUi.DataField {
             fieldGlobalX = (screenW - width) / 2;
         }
 
-        // Detect if the field is running inside a side-by-side split grid (like 4-field columns)
+        // Detect if the field is running inside a split grid (like 4-field columns)
         var isSplitPane = (width <= (screenW * 0.55));
 
-        // 4. THE FOUR-CORNER CIRCUMFERENCE CRASH GATE, FOR SOME SANITY
+        // 4. Four corner circumference crash gate
         var stringToDraw = longText;
         var textFont = Graphics.FONT_MEDIUM; // ALWAYS attempt maximum visualization size first
         var isSmallLayout = false;
@@ -319,16 +319,16 @@ class TestView extends WatchUi.DataField {
         var passesCheck = false;
 
         while (!passesCheck) {
-            // Find where the 4 corners of text bounding box align over the physical glass grid
+            // 4 corners of text box align over glass grid
             var textLeftX  = fieldGlobalX + (width / 2.0) - (textWidth / 2.0);
             var textRightX = fieldGlobalX + (width / 2.0) + (textWidth / 2.0);
             var textTopY   = fieldGlobalY + (height / 2.0) - (fontHeight / 2.0);
             var textBotY   = fieldGlobalY + (height / 2.0) + (fontHeight / 2.0);
 
-            // Establish an 8-pixel buffer zone to shield text letters from overlapping the bezel boundary
+            // 8-pixel buffer zone to prevent text letters from overlapping bezel boundary
             var buffer = 8;
             
-            // Measure the absolute physical distance from the screen center to each of the 4 outer text corners
+            // Measure the absolute physical dist from the screen center to each of the 4 outer text corners
             var distTL = Math.sqrt(Math.pow((textLeftX - buffer) - centerX, 2) + Math.pow((textTopY - buffer) - centerY, 2));
             var distTR = Math.sqrt(Math.pow((textRightX + buffer) - centerX, 2) + Math.pow((textTopY - buffer) - centerY, 2));
             var distBL = Math.sqrt(Math.pow((textLeftX - buffer) - centerX, 2) + Math.pow((textBotY + buffer) - centerY, 2));
@@ -344,14 +344,14 @@ class TestView extends WatchUi.DataField {
             }
 
             if (cornersAreInside) {
-                // If the corners fit, apply a grid limit filter for side-by-side quadrant division lines
+                // If the corners fit, apply a grid limit filter for side-by-side quadrant lines
                 if (isSplitPane && textWidth > (width * 0.82)) {
                     cornersAreInside = false;
                 }
             }
 
             if (cornersAreInside) {
-                passesCheck = true; // The text bounds reside cleanly within the visible circumference line
+                passesCheck = true; // The text reside cleanly within the visible circumference line
             } else {
                 // If a corner breaks the circumference boundary line, downscale sizes sequentially
                 if (textFont == Graphics.FONT_MEDIUM) {
@@ -359,11 +359,11 @@ class TestView extends WatchUi.DataField {
                 } else if (textFont == Graphics.FONT_SMALL) {
                     textFont = Graphics.FONT_XTINY;
                 } else if (textFont == Graphics.FONT_XTINY && stringToDraw.equals(longText)) {
-                    // Non-negotiable threshold: Long text cannot avoid crossing the circumference line.
-                    // Immediately transition to my short string pairing configuration.
+                    // Long text cannot avoid crossing the circumference line
+                    // Immediately transition to my short string pairing configuration
                     stringToDraw = shortText;
-                    isSmallLayout = true; // Signal layout arrow inclusion engine activation
-                    textFont = Graphics.FONT_MEDIUM; // Reset size optimization gate back to large for short payload
+                    isSmallLayout = true; // Signal layout arrow
+                    textFont = Graphics.FONT_MEDIUM; // Reset size optimization gate back to large
                 } else if (textFont == Graphics.FONT_MEDIUM && stringToDraw.equals(shortText)) {
                     textFont = Graphics.FONT_SMALL;
                 } else if (textFont == Graphics.FONT_SMALL && stringToDraw.equals(shortText)) {
@@ -373,13 +373,13 @@ class TestView extends WatchUi.DataField {
                     passesCheck = true; 
                 }
 
-                // Update footprint width parameters for the next evaluation pass
+                // Update width parameters for the next pass
                 fontHeight = dc.getFontHeight(textFont);
                 textWidth = dc.getTextWidthInPixels(stringToDraw, textFont);
             }
         }
 
-        // Structural constraint guard to block thick fonts from clipping horizontal divider rules (like thin 7/8 layouts)
+        // This is to block thick fonts from clipping horizontal divider (like thin 7/8 layouts)
         if (height < 60) {
             textFont = Graphics.FONT_XTINY;
             if (height < 45) {
@@ -389,28 +389,28 @@ class TestView extends WatchUi.DataField {
             }
         }
 
-        // 5. DRAW HEADER TITLE SECTION (UNTOUCHED)
+        // 5. Header title section
         var isSmallLayoutFlag = (height < 100 || width < 180);
         if (!isSmallLayoutFlag && !requiresBurnInProtection) {
             var headerY = (height * 0.12).toNumber(); 
             dc.drawText(width / 2, headerY, Graphics.FONT_XTINY, "RACE PACE & FUEL", Graphics.TEXT_JUSTIFY_CENTER);
         }
 
-        // 6. COMPACT BOUNDS DRAW ENGINE (TEXT + ARROW)
+        // 6. Compact bounds draw (text+arrow)
         var hasArrow = isSmallLayout && (uiState == STATE_SLOW || uiState == STATE_SPEED);
 
         if (hasArrow) {
             var arrowWidth = 10; 
             var arrowSpacing = 6; 
             
-            // Calculate a perfect unified center point for the text + arrow block combined
+            // Calculate a perfect center point for the text + arrow block combined
             var totalBlockWidth = textWidth + arrowSpacing + arrowWidth;
             var startX = (width - totalBlockWidth) / 2;
             
-            // FIXED REDEFINITION BUG: Changed variable name to avoid duplicate definition crash
+            // Fixed the annoying bug of duplicate definition crash, just changed variable name
             var arrowCenterY = height / 2;
 
-            // Draw text cleanly left-aligned from the safe layout group coordinate
+            // Draw text cleanly left-aligned
             dc.drawText(
                 startX, 
                 arrowCenterY, 
@@ -419,7 +419,7 @@ class TestView extends WatchUi.DataField {
                 Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
             );
 
-            // Compute arrow position cleanly following the text block boundary edge footprint
+            // Compute arrow position cleanly
             var arrowX = startX + textWidth + arrowSpacing + (arrowWidth / 2);
 
             if (uiState == STATE_SLOW) {
