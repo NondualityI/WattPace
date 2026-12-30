@@ -10,7 +10,7 @@ class TestApp extends Application.AppBase {
         AppBase.initialize();
     }
 
-    // Matches Garmin's official multi-type return requirement
+    // Matches Garmin multi-type return
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         var view = new TestView();
         myView = view;
@@ -23,7 +23,7 @@ class TestApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
     }
 
-    // Triggers instantly whenever a user modifies settings on their app
+    // Triggers whenever a user modifies settings on their app
     function onSettingsChanged() as Void {
         if (myView != null) {
             myView.loadUserSettings(); 
@@ -32,7 +32,7 @@ class TestApp extends Application.AppBase {
     }
 }
 
-// Global helper function required by newer Connect IQ SDK targets - fetch app object correctly
+// This is to fetch app object correctly
 function getApp() as TestApp {
     return Application.getApp() as TestApp;
 }
