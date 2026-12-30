@@ -27,7 +27,7 @@ class TestApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         if (myView != null) {
             myView.loadUserSettings(); 
-            WatchUi.requestUpdate(); // Instantly redraws the watch screen with the new numbers  
+            WatchUi.requestUpdate(); // Redraws the watch screen with the new numbers
         }
     }
 }
