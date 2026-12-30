@@ -112,7 +112,6 @@ class TestView extends WatchUi.DataField {
                 Attention.vibrate(vibePattern);
             }
         } catch (e) {
-            // A failed tone/vibe must never take down the data field
         }
     }
     function compute(info as Activity.Info) as Void {
@@ -245,7 +244,7 @@ class TestView extends WatchUi.DataField {
         var screenH = deviceSettings.screenHeight;
         var isRoundScreen = (deviceSettings.screenShape != System.SCREEN_SHAPE_RECTANGLE);
 
-        // Establish the radius of the watch glass circumference
+        // Radius of the watch glass circumference
         var centerX = screenW / 2.0;
         var centerY = screenH / 2.0;
         var radius  = screenW / 2.0;
@@ -360,7 +359,7 @@ class TestView extends WatchUi.DataField {
                     textFont = Graphics.FONT_XTINY;
                 } else if (textFont == Graphics.FONT_XTINY && stringToDraw.equals(longText)) {
                     // Long text cannot avoid crossing the circumference line
-                    // Immediately transition to my short string pairing configuration
+                    // Go to my short string pairing configuration
                     stringToDraw = shortText;
                     isSmallLayout = true; // Signal layout arrow
                     textFont = Graphics.FONT_MEDIUM; // Reset size optimization gate back to large
